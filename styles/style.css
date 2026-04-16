@@ -1,0 +1,44 @@
+body {
+    display: flex;
+    justify-content: center;
+    margin: 0;
+}
+
+.main-body {
+    width: 400px;
+    height: 526px;
+    border: 1px black solid;
+    border-radius: 10px;
+    box-sizing: border-box;
+    margin-top: 20px;
+}
+
+.input {
+    border: 1px black solid;
+    height: 100px;
+    margin: 10px;
+    width: 378px;
+    box-sizing: border-box;
+    padding: 0;
+    border-radius: 10px
+}
+
+.button-space {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px;
+    align-content: flex-start;
+    height: 380px;
+}
+
+.button-space button {
+    flex: 0 0 calc(25% - 7.5px);
+    height: calc(20% - 8px);
+    margin: 0;
+    box-sizing: border-box;
+    cursor: pointer;
+    font-size: 24px;
+    border-radius: 10px;
+    border: 1px black solid;
+}
