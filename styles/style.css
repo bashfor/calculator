@@ -6,22 +6,25 @@ body {
 
 .main-body {
     width: 400px;
-    height: 526px;
-    border: 1px black solid;
+    height: 500px;
     border-radius: 10px;
     box-sizing: border-box;
-    margin-top: 20px;
+    margin-top: 40px;
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+    background-color: rgb(226, 226, 226)
 }
 
-.input {
-    border: 1px black solid;
+.output {
     height: 100px;
     margin: 10px;
     width: 378px;
     box-sizing: border-box;
     padding: 0;
-    border-radius: 10px
+    border-radius: 10px;
+    border: none;
+    background-color: white;
 }
+
 
 .button-space {
     display: flex;
@@ -30,6 +33,7 @@ body {
     padding: 10px;
     align-content: flex-start;
     height: 380px;
+    box-sizing: border-box;
 }
 
 .button-space button {
@@ -39,6 +43,16 @@ body {
     box-sizing: border-box;
     cursor: pointer;
     font-size: 24px;
-    border-radius: 10px;
-    border: 1px black solid;
+    border-radius: 15px;
+    background-color: white;
+    border: none;
+}
+
+button.special {
+    color: white;
+    background-color: rgb(69, 69, 201);
+}
+
+button.first-three {
+    background-color: rgb(177, 177, 177);
 }
