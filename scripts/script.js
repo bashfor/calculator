@@ -48,6 +48,14 @@ const getDigitInput = (event) => {
         state = "SECONDOPERAND";
         secondOperand += digit;
         display.value = secondOperand;
+    } else if (state === "DECIMAL" && secondOperand === "") {
+        state = "FIRSTOPERAND";
+        firstOperand += digit;
+        display.value = firstOperand;
+    } else if (state === "DECIMAL" && secondOperand !== "") {
+        state = "SECONDOPERAND";
+        secondOperand += digit;
+        display.value = secondOperand;
     } else {
         firstOperand = digit;
         secondOperand = "";
@@ -55,76 +63,61 @@ const getDigitInput = (event) => {
     }
 };
 
-const getOperatorInput = (event) => {
-    /*
-    const operator = event.target.textContent;
-    console.log("State:", state, "Num1:", firstOperand, "Num2:", secondOperand, "Operator:", operator);
+const getDecimalInput = () => {
 
-    if (state === "FIRSTOPERAND" && operator === "-") {
-        firstOperand = "-";
+    if (state === "FIRSTOPERAND" && (firstOperand === "" || firstOperand === "-")) {
+        state = "DECIMAL";
+        firstOperand += "0.";
         display.value = firstOperand;
-    } else if (state === "OPERATOR" && secondOperand === "" && operator === "-") {
-        secondOperand = "-";
+        // event.target.disabled = true;
+    } else if (state === "FIRSTOPERAND" && !(firstOperand === "" || firstOperand === "-")) {
+        state = "DECIMAL";
+        firstOperand += ".";
+        display.value = firstOperand;
+        // event.target.disabled = true;
+    } else if (state === "OPERATOR" && (secondOperand === "" || secondOperand === "-")) {
+        state = "DECIMAL";
+        secondOperand += "0.";
         display.value = secondOperand;
-    } else if (state === "OPERATOR" && operator !== "-") {
-        currentOperator = operator;
-        return;
-    } else if (state === "FIRSTOPERAND") {
-        state = "OPERATOR";
-        display.value = operator;
-    } else if (state === "SECONDOPERAND") {
-        firstOperand = compute(firstOperand, secondOperand, currentOperator);
-        secondOperand = "";
-        display.value = firstOperand;
+        // event.target.disabled = true;
+    } else if (state === "SECONDOPERAND" && !(secondOperand === "" || secondOperand === "-")) {
+        state = "DECIMAL";
+        secondOperand += ".";
+        display.value = secondOperand;
+        // event.target.disabled = true;
     } else {
-        state = "RESULT";
+        state = "DECIMAL";
+        firstOperand = "0.";
+        display.value = firstOperand;
+        secondOperand = "";
     }
-    */
+};
 
+const getOperatorInput = (event) => {
     const operator = event.target.textContent;
-    // 1. GATEKEEPER: If no number exists yet, only allow a minus sign.;
-    // Prevents "+++", "***", etc. from breaking the start of the app.
-    if (firstOperand === "" && operator !== "-") return;
 
-    // 2. LEADING NEGATIVE: Handle starting the first number with a minus.
+    if (firstOperand === "" && operator !== "-") return;
     if (state === "FIRSTOPERAND" && firstOperand === "" && operator === "-") {
         firstOperand = "-";
         display.value = firstOperand;
         return;
     }
-
-    // 3. MINUS SHIELD: If we have a lonely "-" as either operand, 
-    // don't allow any more operators until a digit is typed.
     if (firstOperand === "-" || secondOperand === "-") return;
-
-    // 4. CHAINING: If we already have two numbers, calculate the previous operation
-    // before saving the new operator (e.g., 2 + 2 then clicking *).
     if (state === "SECONDOPERAND" && secondOperand !== "") {
-        // Use the OLD operator to find the intermediate result
         firstOperand = compute(firstOperand, secondOperand, currentOperator);
         secondOperand = "";
         display.value = firstOperand;
-        // We do NOT return here, because we want the code to continue
-        // and save the NEW operator below.
     }
-
-    // 5. NEGATIVE SECOND NUMBER: Handle the first minus sign after an operator (e.g., 5 + -).
     if (state === "OPERATOR" && secondOperand === "" && operator === "-") {
         secondOperand = "-";
         display.value = secondOperand;
         state = "SECONDOPERAND";
         return;
     }
-
-    // 6. OPERATOR SWAP: If user is in the "OPERATOR" state and hits a non-minus key,
-    // just change the operator (e.g., changing 5 + to 5 *).
     if (state === "OPERATOR") {
         currentOperator = operator;
         return;
     }
-
-    // 7. FINAL DESTINATION: The standard path.
-    // Moves from FIRSTOPERAND or RESULT into the OPERATOR state.
     currentOperator = operator;
     state = "OPERATOR";
 
@@ -147,5 +140,13 @@ document.querySelector(".result").addEventListener("click", () => {
     }
 });
 
+document.querySelector(".decimal").addEventListener("click", getDecimalInput);
+document.querySelector(".clear").addEventListener("click", () => {
+    firstOperand = "";
+    secondOperand = "";
+    currentOperator = "";
+    state = "FIRSTOPERAND";
+    display.value = "";
+});
 
 
